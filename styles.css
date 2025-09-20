@@ -1,0 +1,387 @@
+/* CSS Variables for Theme Support */
+:root {
+    --bg-primary: #f9f3ee;
+    --bg-secondary: #c1bab8;
+    --bg-tertiary: #d8d1cb;
+    --text-primary: #273440;
+    --text-secondary: #1e2b38;
+    --accent-color: #273440;
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Arial", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: fixed;
+    top: clamp(1rem, 2vw, 2rem);
+    right: clamp(1rem, 2vw, 2rem);
+    z-index: 1000;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: clamp(3rem, 4vw, 4rem);
+    height: clamp(3rem, 4vw, 4rem);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: grid;
+    place-items: center;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0.5rem 1rem var(--shadow);
+}
+
+.theme-toggle:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.toggle-icon {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+/* Main Container - This was the toughest class to get right because it required perfect balance between the left content area and right visual area while maintaining responsiveness across all screen sizes using only CSS Grid */
+.container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 1fr;
+    max-width: 100vw;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    gap: clamp(1rem, 2vw, 2rem);
+}
+
+/* Header */
+.header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo nav auth";
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: clamp(0.5rem, 1vw, 1rem) 0;
+    position: relative;
+}
+
+.logo {
+    grid-area: logo;
+}
+
+.logo-icon {
+    width: clamp(2rem, 4vw, 3rem);
+    height: clamp(2rem, 4vw, 3rem);
+    filter: drop-shadow(0 2px 4px var(--shadow));
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    cursor: pointer;
+    color: var(--text-primary);
+    grid-area: nav;
+    justify-self: end;
+    padding: 0.5rem;
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+.nav-toggle:hover {
+    background-color: var(--bg-secondary);
+}
+
+.nav {
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    justify-content: center;
+    justify-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    transition: all 0.3s ease;
+    text-align: center;
+    padding: clamp(0.25rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 1rem);
+    border-radius: 0.25rem;
+}
+
+.nav-link:hover {
+    color: var(--accent-color);
+    transform: translateY(-2px);
+    background-color: var(--bg-secondary);
+}
+
+.auth-buttons {
+    grid-area: auth;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    align-items: center;
+}
+
+.btn-signup {
+    background: var(--text-secondary);
+    color: white;
+    border: none;
+    padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(1rem, 3vw, 1.5rem);
+    border-radius: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+}
+
+.btn-signup:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.5rem 1rem var(--shadow);
+}
+
+.login-link {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    transition: all 0.3s ease;
+    padding: clamp(0.25rem, 1vw, 0.5rem) clamp(0.5rem, 2vw, 1rem);
+    border-radius: 0.25rem;
+}
+
+.login-link:hover {
+    color: var(--accent-color);
+    background-color: var(--bg-secondary);
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    min-height: 60vh;
+}
+
+/* Hero Content */
+.hero-content {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+    justify-content: start;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.1;
+    font-weight: 300;
+}
+
+.unlock-text {
+    font-style: italic;
+    color: var(--text-primary);
+    font-weight: 300;
+}
+
+.digital-text {
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.hero-description {
+    font-size: clamp(1rem, 2vw, 1.1rem);
+    color: var(--text-primary);
+    max-width: 90%;
+    line-height: 1.6;
+}
+
+/* NFT Cards */
+.nft-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2vw, 1rem);
+    margin: clamp(1rem, 2vw, 1.5rem) 0;
+}
+
+.nft-card {
+    background: var(--card-bg);
+    border-radius: clamp(0.75rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 2vw, 1rem);
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nft-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 1rem 2rem var(--shadow);
+}
+
+.nft-image {
+    width: 100%;
+    height: clamp(4rem, 8vw, 6rem);
+    object-fit: contain;
+    margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+.nft-title {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.nft-artist {
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.nft-price {
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.start-button {
+    background: var(--text-secondary);
+    color: white;
+    border: none;
+    padding: clamp(0.75rem, 2vw, 1rem) clamp(2rem, 4vw, 3rem);
+    border-radius: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    justify-self: start;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 1.5rem var(--shadow);
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(20rem, 40vw, 30rem);
+}
+
+.visual-elements {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+}
+
+.main-hand {
+    width: clamp(15rem, 30vw, 25rem);
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 1rem 2rem var(--shadow));
+}
+
+.floating-stone {
+    position: absolute;
+    top: clamp(1rem, 5vw, 0rem);
+    right: clamp(26rem, 6vw, 4rem);
+    width: clamp(15rem, 8vw, 6rem);
+    height: auto;
+    z-index: 3;
+    animation: float 6s ease-in-out infinite;
+}
+
+.barcode {
+    position: absolute;
+    bottom: clamp(1rem, 3vw, 2rem);
+    right: clamp(16rem, 20vw, 10rem);
+    width: clamp(15rem, 15vw, 12rem);
+    height: auto;
+    z-index: 10;
+    opacity: 3;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    padding: clamp(1rem, 2vw, 1.5rem) 0;
+    border-top: 1px solid var(--bg-secondary);
+}
+
+.nav-item {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: clamp(0.5rem, 1vw, 0.75rem);
+    text-align: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    padding: clamp(0.5rem, 1vw, 0.75rem);
+    border-radius: 0.5rem;
+}
+
+.nav-item:hover {
+    transform: translateY(-3px);
+    background-color: var(--bg-secondary);
+}
+
+.nav-icon {
+    width: clamp(1.5rem, 3vw, 2rem);
+    height: clamp(1.5rem, 3vw, 2rem);
+    justify-self: center;
+    filter: drop-shadow(0 2px 4px var(--shadow));
+}
+
+.nav-item span {
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+
+
+
+
+
